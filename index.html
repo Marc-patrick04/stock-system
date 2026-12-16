@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Manager · Operations &amp; Analytics</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <noscript>
+    <div style="padding:24px;font-family:system-ui,sans-serif;text-align:center">
+      JavaScript is required to run this Stock Management prototype. Please enable JavaScript and reload.
+    </div>
+  </noscript>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-top">
+      <a class="brand" href="#dashboard" data-page-target="dashboard">
+        <span class="logo" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </span>
+        <span class="brand-text">
+          <b>Stock Manager</b>
+          <small>Operations &amp; Analytics</small>
+        </span>
+      </a>
+
+      <div class="company-wrap">
+        <button type="button" class="company" id="companyBtn" aria-expanded="false" aria-haspopup="listbox">
+          <small>Workspace</small>
+          <strong id="activeCompanyName">Gorilla sip</strong>
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <div class="company-dropdown" id="companyDropdown" role="listbox" aria-label="Select company"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-scroll" aria-label="Sidebar sections">
+      <div class="nav-primary">
+        <button type="button" class="nav active" data-page="dashboard">
+          <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+          <span class="nav-text">Dashboard</span>
+        </button>
+        <button type="button" class="nav" data-page="inventory">
+          <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+          <span class="nav-text">Inventory</span>
+          <em class="nav-badge" id="navLowBadge" hidden>0</em>
+        </button>
+      </div>
+
+      <div class="nav-group open" data-nav-group="operations">
+        <button type="button" class="nav-group-toggle" aria-expanded="true">
+          <span>Stock &amp; Orders</span>
+          <i class="nav-chevron" aria-hidden="true">▾</i>
+        </button>
+        <div class="nav-group-list">
+          <button type="button" class="nav" data-page="orders">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span>
+            <span class="nav-text">Purchase Orders</span>
+            <em class="nav-badge info" id="navPoBadge" hidden>0</em>
+          </button>
+          <button type="button" class="nav" data-page="received">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+            <span class="nav-text">Goods Received</span>
+          </button>
+          <button type="button" class="nav" data-page="usage">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <span class="nav-text">Department Usage</span>
+          </button>
+          <button type="button" class="nav" data-page="variance">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.29 3.86-8.4 14.55A2 2 0 0 0 3.6 21h16.8a2 2 0 0 0 1.71-2.59L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+            <span class="nav-text">Missing &amp; Damaged</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-group" data-nav-group="analytics">
+        <button type="button" class="nav-group-toggle" aria-expanded="false">
+          <span>Analytics &amp; Reports</span>
+          <i class="nav-chevron" aria-hidden="true">▾</i>
+        </button>
+        <div class="nav-group-list">
+          <button type="button" class="nav" data-page="reports">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg></span>
+            <span class="nav-text">Reports</span>
+          </button>
+          <button type="button" class="nav" data-page="pivot">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
+            <span class="nav-text">Pivot Tables</span>
+          </button>
+          <button type="button" class="nav" data-page="powerbi">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+            <span class="nav-text">Power BI</span>
+          </button>
+          <button type="button" class="nav" data-page="query">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+            <span class="nav-text">Power Query</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-group" data-nav-group="management">
+        <button type="button" class="nav-group-toggle" aria-expanded="false">
+          <span>Setup &amp; Access</span>
+          <i class="nav-chevron" aria-hidden="true">▾</i>
+        </button>
+        <div class="nav-group-list">
+          <button type="button" class="nav" data-page="rooms">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="M3 9V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3"/></svg></span>
+            <span class="nav-text">Rooms &amp; Tables</span>
+          </button>
+          <button type="button" class="nav" data-page="admin">
+            <span class="nav-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="nav-text">Admin Access</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="foot-user">
+        <span class="foot-dot" aria-hidden="true"></span>
+        <div class="foot-meta">
+          <b id="signedInUser">Maya Ellis</b>
+          <small id="signedInRole">Administrator</small>
+        </div>
+      </div>
+      <div class="foot-actions">
+        <button type="button" id="resetDemoBtn" title="Restore original sample data">↺ Reset demo</button>
+        <button type="button" id="signout">↳ Sign out</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="mainScroll">
+    <header class="topbar">
+      <div class="top-left">
+        <button type="button" class="menu" id="menu" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+        <div class="crumb" id="crumb">Gorilla sip <i>/</i> Dashboard</div>
+      </div>
+      <div class="top-right">
+        <div class="date-range" aria-label="Report date range">
+          <label>From<input type="date" id="dateFrom" value="2026-05-01" /></label>
+          <label>To<input type="date" id="dateTo" value="2026-05-31" /></label>
+          <button type="button" id="applyRange">Apply</button>
+        </div>
+        <button type="button" class="export" id="globalExport" title="Export current view">⇩ Export</button>
+        <span class="period" id="period">1–31 May 2026 · RWF</span>
+        <button type="button" class="avatar" id="userMenuBtn" title="Switch demo user">ME</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">OPERATIONS OVERVIEW</p>
+          <h1>Inventory intelligence</h1>
+          <p>Make better stock decisions from one connected view.</p>
+        </div>
+        <div class="heading-actions">
+          <button type="button" class="secondary" id="quickAddItemBtn">＋&nbsp; Quick add item</button>
+          <button type="button" class="primary" id="refreshDataBtn">⌘&nbsp; Refresh data</button>
+        </div>
+      </div>
+
+      <section class="kpis" id="dashboardKpis"></section>
+
+      <section class="layout">
+        <article class="card performance">
+          <div class="card-head">
+            <div>
+              <h2>Stock movement</h2>
+              <p>Issued units and received units</p>
+            </div>
+            <select id="chartRange" aria-label="Stock movement timeframe">
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option>
+            </select>
+          </div>
+          <div class="legend">
+            <span><i class="received"></i>Received</span>
+            <span><i class="issued"></i>Issued</span>
+          </div>
+          <div class="bar-chart" id="dashboardChart"></div>
+        </article>
+
+        <article class="card ai-card">
+          <div class="ai-title">
+            <span>✦</span>
+            <div>
+              <h2>Power BI insights</h2>
+              <p>Live automated trend summary</p>
+            </div>
+          </div>
+          <div id="dashboardInsights"></div>
+          <button type="button" class="text-button" data-page-target="powerbi">Explore in Power BI →</button>
+        </article>
+      </section>
+
+      <section class="card pivot-preview">
+        <div class="card-head">
+          <div>
+            <h2>Pivot table: stock by category</h2>
+            <p>Live view from inventory transactions</p>
+          </div>
+          <button type="button" class="text-button" data-page-target="pivot">Open pivot table →</button>
+        </div>
+        <div class="pivot-mini" id="dashboardPivotMini"></div>
+      </section>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="page" id="inventory">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">STOCK OPERATIONS</p>
+          <h1>Inventory</h1>
+          <p>Monitor stock levels, availability, and inventory value.</p>
+        </div>
+        <div class="heading-actions">
+          <button type="button" class="secondary" id="exportInventoryBtn">⇩ Export CSV</button>
+          <button type="button" class="primary" id="inventoryAdd">＋&nbsp; Add item</button>
+        </div>
+      </div>
+
+      <section class="kpis kpis-3" id="inventoryKpis"></section>
+
+      <section class="card inventory-card">
+        <div class="inventory-tools">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="inventorySearch" type="search" placeholder="Search name, SKU, category, unit, or status..." />
+          </label>
+          <div class="tool-filters">
+            <select id="inventoryCategory" aria-label="Filter by category">
+              <option value="all">All categories</option>
+            </select>
+            <select id="inventoryUnit" aria-label="Filter by unit">
+              <option value="all">All units</option>
+            </select>
+            <select id="inventoryStatus" aria-label="Filter by stock status">
+              <option value="all">All statuses</option>
+              <option value="in">In stock</option>
+              <option value="low">Low stock</option>
+              <option value="out">Out of stock</option>
+            </select>
+            <select id="inventorySort" aria-label="Sort inventory">
+              <option value="id-asc">Sort: SKU (A–Z)</option>
+              <option value="name-asc">Sort: Name (A–Z)</option>
+              <option value="close-asc">Sort: Stock (Low → High)</option>
+              <option value="close-desc">Sort: Stock (High → Low)</option>
+              <option value="value-desc">Sort: Value (High → Low)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Item ID</th>
+                <th>Category</th>
+                <th>Unit</th>
+                <th class="num">Open</th>
+                <th class="num">Received</th>
+                <th class="num">Issued</th>
+                <th class="num">Variance</th>
+                <th class="num">Close</th>
+                <th class="num">Unit price</th>
+                <th class="num">Close value</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryRows"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="inventoryPagination"></div>
+      </section>
+    </section>
+
+    <!-- PURCHASE ORDERS -->
+    <section class="page" id="orders">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">STOCK OPERATIONS</p>
+          <h1>Purchase orders</h1>
+          <p>Plan and track incoming inventory from suppliers.</p>
+        </div>
+        <div class="heading-actions">
+          <button type="button" class="secondary" id="exportOrdersBtn">⇩ Export CSV</button>
+          <button type="button" class="primary" id="newOrderBtn">＋&nbsp; New purchase order</button>
+        </div>
+      </div>
+
+      <section class="kpis kpis-3" id="ordersKpis"></section>
+
+      <section class="card table-card">
+        <div class="card-head">
+          <div>
+            <h2>Purchase orders register</h2>
+            <p>Click a purchase order to view details or receive stock</p>
+          </div>
+          <div class="tool-filters">
+            <label class="search-box compact-search">
+              <span>⌕</span>
+              <input id="orderSearch" type="search" placeholder="Search PO, supplier, or item..." />
+            </label>
+            <select id="orderStatusFilter" aria-label="Filter purchase orders">
+              <option value="all">All orders</option>
+              <option value="Awaiting delivery">Awaiting delivery</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Partially received">Partially received</option>
+              <option value="Received">Received</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="wide-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Supplier</th>
+                <th>Ordered</th>
+                <th>Expected</th>
+                <th class="num">Lines</th>
+                <th class="num">Total</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersRows"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="ordersPagination"></div>
+      </section>
+    </section>
+
+    <!-- GOODS RECEIVED -->
+    <section class="page" id="received">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">STOCK OPERATIONS</p>
+          <h1>Goods received</h1>
+          <p>Receive deliveries and keep stock levels current automatically.</p>
+        </div>
+        <button type="button" class="primary" id="receiveGoodsTopBtn">＋&nbsp; Receive goods</button>
+      </div>
+
+      <section class="split-cards">
+        <article class="card action-card">
+          <span>♧</span>
+          <h2>Receive a purchase order</h2>
+          <p>Confirm delivered quantities against an open purchase order and update inventory immediately.</p>
+          <button type="button" class="primary" id="receivePoBtn">Receive purchase order</button>
+        </article>
+        <article class="card action-card">
+          <span>＋</span>
+          <h2>Direct goods receipt</h2>
+          <p>Record stock delivered directly by a supplier without a prior purchase order.</p>
+          <button type="button" class="secondary" id="directReceiptBtn">Record direct receipt</button>
+        </article>
+      </section>
+
+      <section class="card table-card">
+        <div class="card-head">
+          <div>
+            <h2>Recent receipts (GRN)</h2>
+            <p>Every receipt updates inventory quantities in real time</p>
+          </div>
+          <div class="tool-filters">
+            <label class="search-box compact-search">
+              <span>⌕</span>
+              <input id="receiptsSearch" type="search" placeholder="Search GRN, PO, or supplier..." />
+            </label>
+            <button type="button" class="secondary" id="exportReceiptsBtn">⇩ Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="wide-table">
+            <thead>
+              <tr>
+                <th>Receipt</th>
+                <th>Reference</th>
+                <th>Supplier</th>
+                <th>Received on</th>
+                <th class="num">Items</th>
+                <th class="num">Total units</th>
+                <th class="num">Value</th>
+                <th class="actions-col">Details</th>
+              </tr>
+            </thead>
+            <tbody id="receiptsRows"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="receiptsPagination"></div>
+      </section>
+    </section>
+
+    <!-- DEPARTMENT USAGE -->
+    <section class="page" id="usage">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">STOCK OPERATIONS</p>
+          <h1>Department usage</h1>
+          <p>Issue items to departments and monitor real-time consumption.</p>
+        </div>
+        <button type="button" class="primary" id="recordUsageBtn">＋&nbsp; Record usage</button>
+      </div>
+
+      <section class="kpis kpis-3" id="usageKpis"></section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Usage by department</h2>
+            <p>Live distribution across service departments</p>
+          </div>
+          <select id="usageDeptFilter" aria-label="Filter department usage">
+            <option value="all">All departments</option>
+            <option value="Bar">Bar</option>
+            <option value="Kitchen">Kitchen</option>
+            <option value="Service">Service</option>
+            <option value="Housekeeping">Housekeeping</option>
+          </select>
+        </div>
+        <div id="usageBars" class="department-bars"></div>
+      </section>
+
+      <section class="card table-card mt-18">
+        <div class="card-head">
+          <div>
+            <h2>Usage ledger</h2>
+            <p>Recent stock issues to departments</p>
+          </div>
+          <div class="tool-filters">
+            <label class="search-box compact-search">
+              <span>⌕</span>
+              <input id="usageSearch" type="search" placeholder="Search item, department, or notes..." />
+            </label>
+            <button type="button" class="secondary" id="exportUsageBtn">⇩ Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="wide-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Department</th>
+                <th>Item</th>
+                <th class="num">Qty issued</th>
+                <th class="num">Value</th>
+                <th>Notes</th>
+                <th class="actions-col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="usageRows"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="usagePagination"></div>
+      </section>
+    </section>
+
+    <!-- MISSING & DAMAGED -->
+    <section class="page" id="variance">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">STOCK OPERATIONS</p>
+          <h1>Missing &amp; damaged</h1>
+          <p>Record inventory variance to keep your stock valuation accurate.</p>
+        </div>
+        <button type="button" class="primary" id="recordVarianceBtn">＋&nbsp; Record variance</button>
+      </div>
+
+      <section class="kpis kpis-3" id="varianceKpis"></section>
+
+      <section class="card table-card">
+        <div class="card-head">
+          <div>
+            <h2>Variance history &amp; incidents</h2>
+            <p>Adjustments automatically sync with Inventory, Pivot tables, and Power BI</p>
+          </div>
+          <div class="tool-filters">
+            <label class="search-box compact-search">
+              <span>⌕</span>
+              <input id="varianceSearch" type="search" placeholder="Search ID, item, or reason..." />
+            </label>
+            <select id="varianceStatusFilter" aria-label="Filter variance status">
+              <option value="all">All incidents</option>
+              <option value="Open">Needs review</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="wide-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Item</th>
+                <th>Reason</th>
+                <th>Department</th>
+                <th class="num">Qty removed</th>
+                <th class="num">Value</th>
+                <th>Status</th>
+                <th class="actions-col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="varianceRows"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="variancePagination"></div>
+      </section>
+    </section>
+
+    <!-- ROOMS & TABLES -->
+    <section class="page" id="rooms">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">MANAGEMENT</p>
+          <h1>Rooms &amp; tables</h1>
+          <p>Organize service areas, seating capacity, and live table status.</p>
+        </div>
+        <button type="button" class="primary" id="addRoomBtn">＋&nbsp; Add room</button>
+      </div>
+      <section class="kpis kpis-3" id="roomsKpis"></section>
+      <section class="room-grid" id="roomsGrid"></section>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="page" id="reports">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">ANALYTICS &amp; EXPORTS</p>
+          <h1>Reports</h1>
+          <p>Generate live operational summaries, valuation sheets, or jump into BI tools.</p>
+        </div>
+        <div class="heading-actions">
+          <button type="button" class="secondary" data-page-target="pivot">⊞ Pivot tables</button>
+          <button type="button" class="primary" data-page-target="powerbi">▥ Open Power BI</button>
+        </div>
+      </div>
+
+      <section class="room-grid" id="reportsCards">
+        <article class="card report-card">
+          <span>▥</span>
+          <h2>Stock valuation report</h2>
+          <p>Current closing stock quantities multiplied by latest unit cost across all categories.</p>
+          <div class="card-actions">
+            <button type="button" class="primary" data-report="valuation">Preview report</button>
+            <button type="button" class="secondary" data-export-report="valuation">⇩ CSV</button>
+          </div>
+        </article>
+        <article class="card report-card">
+          <span>⇄</span>
+          <h2>Stock movement summary</h2>
+          <p>Opening balances, goods received, department issues, and shrinkage variances.</p>
+          <div class="card-actions">
+            <button type="button" class="primary" data-report="movement">Preview report</button>
+            <button type="button" class="secondary" data-export-report="movement">⇩ CSV</button>
+          </div>
+        </article>
+        <article class="card report-card">
+          <span>⚠</span>
+          <h2>Reorder &amp; variance alert</h2>
+          <p>Items below safety threshold plus open damaged or missing stock incidents.</p>
+          <div class="card-actions">
+            <button type="button" class="primary" data-report="reorder">Preview report</button>
+            <button type="button" class="secondary" data-export-report="reorder">⇩ CSV</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="card table-card" id="reportPreviewCard"></section>
+    </section>
+
+    <!-- ADMIN ACCESS -->
+    <section class="page" id="admin">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">MANAGEMENT</p>
+          <h1>Admin access</h1>
+          <p>Manage team members, workspace roles, and permissions.</p>
+        </div>
+        <button type="button" class="primary" id="inviteUserBtn">＋&nbsp; Invite user</button>
+      </div>
+
+      <section class="card table-card">
+        <div class="card-head">
+          <div>
+            <h2>Workspace members</h2>
+            <p id="membersCountLabel">3 people with access</p>
+          </div>
+          <div class="tool-filters">
+            <label class="search-box compact-search">
+              <span>⌕</span>
+              <input id="adminSearch" type="search" placeholder="Search name or email..." />
+            </label>
+            <select id="adminRoleFilter" aria-label="Filter by role">
+              <option value="all">All roles</option>
+              <option value="Administrator">Administrator</option>
+              <option value="Manager">Manager</option>
+              <option value="Stock clerk">Stock clerk</option>
+              <option value="Viewer">Viewer</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="wide-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Last active</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminRows"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="adminPagination"></div>
+      </section>
+    </section>
+
+    <!-- PIVOT TABLES -->
+    <section class="page" id="pivot">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">DATA ANALYSIS</p>
+          <h1>Pivot table</h1>
+          <p>Explore live inventory movement from any angle.</p>
+        </div>
+        <button type="button" class="secondary" id="exportPivotBtn">⇩ Export pivot CSV</button>
+      </div>
+
+      <section class="pivot-workspace">
+        <aside class="field-panel">
+          <h3>Pivot fields</h3>
+          <label class="field-search">⌕ <input id="pivotFieldSearch" placeholder="Search fields" /></label>
+          <p>ROW GROUPING</p>
+          <select id="pivotGrouping" class="full-select" aria-label="Row grouping">
+            <option value="category-item">Category → Item</option>
+            <option value="category">Category only</option>
+            <option value="item">Item only</option>
+            <option value="status">Status → Item</option>
+          </select>
+
+          <p>MEASURES (VALUES)</p>
+          <div id="pivotFieldCheckboxes" class="field-checks">
+            <label data-field="open"><input type="checkbox" value="open" /> Opening qty</label>
+            <label data-field="received"><input type="checkbox" value="received" checked /> Received</label>
+            <label data-field="issued"><input type="checkbox" value="issued" checked /> Issued</label>
+            <label data-field="variance"><input type="checkbox" value="variance" /> Variance</label>
+            <label data-field="close"><input type="checkbox" value="close" checked /> Closing qty</label>
+            <label data-field="value"><input type="checkbox" value="value" checked /> Closing value</label>
+          </div>
+
+          <hr />
+          <p>ACTIVE LAYOUT</p>
+          <div class="drop"><small>ROWS</small><div id="pivotRowsDrop"></div></div>
+          <div class="drop"><small>VALUES</small><div id="pivotValuesDrop"></div></div>
+        </aside>
+
+        <article class="pivot-result">
+          <div class="pivot-toolbar">
+            <select id="pivotMeasure" aria-label="Measure preset">
+              <option value="custom">Custom selection</option>
+              <option value="all">All measures</option>
+              <option value="received">Received only</option>
+              <option value="issued">Issued only</option>
+              <option value="value">Closing value only</option>
+            </select>
+            <button type="button" class="secondary" id="refreshPivotBtn">↻ Refresh</button>
+          </div>
+          <h2 id="pivotTitle">Stock movement by category</h2>
+          <div class="table-wrap">
+            <table id="pivotTable"></table>
+          </div>
+          <div class="pagination-bar" id="pivotPagination"></div>
+        </article>
+      </section>
+    </section>
+
+    <!-- POWER BI -->
+    <section class="page" id="powerbi">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">BUSINESS INTELLIGENCE</p>
+          <h1>Power BI</h1>
+          <p>Interactive reporting powered by your live stock data.</p>
+        </div>
+        <button type="button" class="primary" id="refreshBiBtn">↻&nbsp; Sync live model</button>
+      </div>
+
+      <section class="bi-banner">
+        <div>
+          <span>▥</span>
+          <h2 id="biBannerTitle">Gorilla sip inventory report</h2>
+          <p id="biBannerTime">Last refreshed just now · Connected to live workspace</p>
+        </div>
+        <button type="button" class="secondary" id="lineageBtn">View data lineage</button>
+      </section>
+
+      <section class="bi-grid">
+        <article class="card">
+          <div class="card-head">
+            <h2>Inventory value by category</h2>
+            <span class="tag">LIVE</span>
+          </div>
+          <div class="category-bars" id="biCategoryBars"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Key influencers</h2>
+            <span class="tag">AI</span>
+          </div>
+          <div id="biInfluencers"></div>
+        </article>
+      </section>
+
+      <section class="card report-embed">
+        <div class="embed-nav" id="biTabs" role="tablist">
+          <button type="button" role="tab" class="active" data-bi-tab="overview">Overview</button>
+          <button type="button" role="tab" data-bi-tab="movement">Stock movement</button>
+          <button type="button" role="tab" data-bi-tab="suppliers">Supplier performance</button>
+          <button type="button" role="tab" data-bi-tab="variance">Variance analysis</button>
+        </div>
+        <div class="report-canvas" id="biTabContent"></div>
+      </section>
+    </section>
+
+    <!-- POWER QUERY -->
+    <section class="page" id="query">
+      <div class="heading">
+        <div>
+          <p class="eyebrow">DATA PREPARATION</p>
+          <h1>Power Query</h1>
+          <p>Clean, shape, and inspect live workspace tables before analysis.</p>
+        </div>
+        <button type="button" class="primary" id="applyQuery">✓&nbsp; Apply changes</button>
+      </div>
+
+      <section class="query-workspace">
+        <aside class="query-list" id="queryList">
+          <div class="query-title">
+            <h3>Queries</h3>
+            <button type="button" id="resetQueryStepsBtn" title="Reset query steps">↺</button>
+          </div>
+          <div id="queryItems"></div>
+        </aside>
+
+        <article class="query-editor">
+          <div class="query-actions" id="queryActions">
+            <button type="button" data-qaction="filter-low">Filter low stock</button>
+            <button type="button" data-qaction="sort-desc">Sort value ↓</button>
+            <button type="button" data-qaction="add-col">Add status flag</button>
+            <button type="button" data-qaction="trim">Clean text</button>
+            <button type="button" data-qaction="reset">Reset steps</button>
+          </div>
+          <div class="formula">
+            <span>fx</span>
+            <code id="queryFormula">= Table.TransformColumnTypes(Source, {{"CloseValue", Currency.Type}})</code>
+          </div>
+          <div class="query-table" id="queryTableWrap"></div>
+          <div class="pagination-bar" id="queryPagination"></div>
+        </article>
+
+        <aside class="settings">
+          <h3>Query settings</h3>
+          <small>PROPERTIES</small>
+          <label>Name<input id="queryNameInput" value="Inventory register" /></label>
+          <small>APPLIED STEPS</small>
+          <ol id="queryStepsList"></ol>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <!-- REUSABLE MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Modal</h2>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- SIGN-IN & COMPANY SELECTION OVERLAY -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </span>
+        <div>
+          <b>Stock Manager</b>
+          <small>OPERATIONS &amp; ANALYTICS</small>
+        </div>
+      </div>
+
+      <!-- STEP 1: LOGIN -->
+      <div id="authStepLogin">
+        <h1>Sign in</h1>
+        <p class="auth-sub">Sign in to your account, then choose a company to view its stock and analytics.</p>
+        <form id="authForm" class="auth-form">
+          <label>Work email
+            <input type="email" id="authEmail" value="maya@gorillasip.rw" required />
+          </label>
+          <label>Password
+            <input type="password" id="authPassword" value="••••••••" required />
+          </label>
+          <button type="submit" class="primary full-btn">Continue to companies →</button>
+        </form>
+        <div class="quick-users">
+          <small>QUICK DEMO PROFILES</small>
+          <div id="quickUserButtons"></div>
+        </div>
+      </div>
+
+      <!-- STEP 2: CHOOSE COMPANY -->
+      <div id="authStepCompany" hidden>
+        <div class="auth-step-bar">
+          <span class="auth-user-chip" id="authUserChip">Maya Ellis · Administrator</span>
+          <button type="button" class="text-button" style="padding:0" id="backToLoginBtn">← Sign out</button>
+        </div>
+        <h1>Choose a company</h1>
+        <p class="auth-sub">Select a company workspace to open its live inventory, orders, and reports.</p>
+        <div class="company-picker-list" id="authCompanyList"></div>
+        <div class="auth-company-foot">
+          <button type="button" class="secondary full-btn" id="authCreateCompanyBtn">＋ Create new company</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
